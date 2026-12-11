@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VetData | ParadigmasLab</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/veterinary.css" />
+  </head>
+  <body>
+    <header class="hero vet-hero">
+      <a class="back-link" href="/">← Volver al laboratorio</a>
+      <div class="eyebrow">DEMO INTEGRADORA · CASO VETERINARIA</div>
+      <h1>Vet<span>Data</span></h1>
+      <p>
+        Carga tus atenciones, limpia los datos, consulta con lógica relacional y
+        analiza el negocio.
+      </p>
+      <div class="hero-tags">
+        <span>Funcional · limpieza</span><span>kanren · consultas</span
+        ><span>NumPy + pandas · métricas</span>
+      </div>
+    </header>
+    <main class="vet-main">
+      <div class="flowbar">
+        <div class="flow-step active"><b>01</b><span>Cargar</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>02</b><span>Transformar</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>03</b><span>Consultar</span></div>
+        <i>→</i>
+        <div class="flow-step"><b>04</b><span>Analizar</span></div>
+      </div>
+      <section class="card">
+        <div class="card-title">
+          <div>
+            <div class="eyebrow">PASO 01 · ENTRADA</div>
+            <h2>Carga de datos</h2>
+          </div>
+          <span class="hint">CSV / Excel</span>
+        </div>
+        <p class="lead-small">
+          Usa tus propios registros o carga un conjunto de ejemplo. Columnas
+          mínimas: fecha, mascota, especie, servicio e importe. Cliente y
+          veterinario son opcionales.
+        </p>
+        <div class="upload-row">
+          <label class="file-picker"
+            >Elegir archivo<input
+              id="vetFile"
+              type="file"
+              accept=".csv,.xlsx" /></label
+          ><button id="uploadVet" class="primary">Procesar archivo ↗</button
+          ><button id="loadSample" class="secondary">Cargar ejemplo</button>
+        </div>
+        <div id="vetStatus" class="status">Aún no hay datos cargados.</div>
+      </section>
+      <section class="card">
+        <div class="card-title">
+          <div>
+            <div class="eyebrow">PASO 02 · PROGRAMACIÓN FUNCIONAL</div>
+            <h2>Transformación y limpieza</h2>
+          </div>
+          <span class="pill">Funciones puras</span>
+        </div>
+        <div id="cleanReport" class="clean-grid">
+          <p class="empty-note">
+            Al cargar datos, verás el pipeline de limpieza y validación.
+          </p>
+        </div>
+        <div id="etapas"></div>
+      </section>
+      <section class="card">
+        <div class="card-title">
+          <div>
+            <div class="eyebrow">DATOS TRANSFORMADOS</div>
+            <h2>Registros de atención</h2>
+          </div>
+          <span id="recordCount" class="hint">0 registros</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Mascota</th>
+                <th>Especie</th>
+                <th>Servicio</th>
+                <th>Cliente</th>
+                <th>Importe</th>
+              </tr>
+            </thead>
+            <tbody id="recordRows">
+              <tr>
+                <td colspan="6">Carga datos para visualizar las filas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-title">
+          <div>
+            <div class="eyebrow">PASO 03 · PROGRAMACIÓN LÓGICA</div>
+            <h2>Consultas sobre los hechos</h2>
+          </div>
+          <span class="pill">kanren</span>
+        </div>
+        <p class="lead-small">
+          Filtra hechos por especie, servicio o importe mínimo. El motor unifica
+          variables y devuelve todas las soluciones compatibles.
+        </p>
+        <div class="query-grid">
+          <label
+            >Especie<select id="querySpecies">
+              <option value="">Todas</option>
+            </select></label
+          ><label
+            >Servicio<select id="queryService">
+              <option value="">Todos</option>
+            </select></label
+          ><label
+            >Importe mínimo<input
+              id="queryMin"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="Ej. 100" /></label
+          ><button id="runVetQuery" class="primary">
+            Consultar base lógica
+          </button>
+        </div>
+        <div id="queryResults" class="query-results">
+          Carga datos y ejecuta una consulta.
+        </div>
+        <h3>Árbol de resolución en directo</h3>
+        <label
+          >Velocidad
+          <select id="velocidad">
+            <option value="250">Normal</option>
+            <option value="700">Lenta</option>
+            <option value="0">Inmediata</option>
+          </select></label
+        >
+        <button id="detener" class="secondary">Detener</button>
+        <div id="arbol" aria-live="polite"></div>
+      </section>
+      <section class="card">
+        <div class="card-title">
+          <div>
+            <div class="eyebrow">PASO 04 · CIENCIA DE DATOS</div>
+            <h2>Panel estadístico</h2>
+          </div>
+          <span class="pill">NumPy + pandas</span>
+        </div>
+        <p>
+          ConjuntoAtenciones → AnalisisVeterinario: constructor, get/set,
+          herencia y sobrescritura de resumen().
+        </p>
+        <pre id="ejemploDatos"></pre>
+        <div id="metrics" class="metrics-grid">
+          <div class="metric">
+            <small>TICKET PROMEDIO</small><strong>—</strong>
+          </div>
+        </div>
+        <div class="analytics-grid">
+          <div>
+            <h3>Ingresos por servicio</h3>
+            <div id="serviceChart" class="bar-chart"></div>
+          </div>
+          <div>
+            <h3>Atenciones por especie</h3>
+            <div id="speciesChart" class="bar-chart"></div>
+          </div>
+        </div>
+        <div>
+          <h3>Resumen por mes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mes</th>
+                  <th>Atenciones</th>
+                  <th>Ingresos</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyRows">
+                <tr>
+                  <td colspan="3">Sin análisis todavía.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Comparación de paradigmas</h2>
+        <p>
+          Los tres módulos reciben los mismos registros y aplican
+          independientemente los filtros de la consulta lógica. Compara
+          selección, transformación y agregación.
+        </p>
+        <button id="comparar" class="primary">Comparar los tres módulos</button>
+        <div id="comparacion"></div>
+      </section>
+      <section class="card explain">
+        <h2>Cómo se conectan los paradigmas</h2>
+        <div class="paradigm-grid">
+          <article>
+            <b>Funcional</b>
+            <p>
+              El archivo se convierte en un DataFrame limpio mediante
+              transformaciones separadas, composición y funciones de mapeo.
+            </p>
+          </article>
+          <article>
+            <b>Lógico</b>
+            <p>
+              Cada atención se interpreta como un hecho relacional. La consulta
+              busca soluciones que unifican con las restricciones.
+            </p>
+          </article>
+          <article>
+            <b>Ciencia de datos</b>
+            <p>
+              Las filas normalizadas se convierten en un arreglo NumPy y en
+              grupos de pandas para calcular ticket medio, volumen e ingresos.
+            </p>
+          </article>
+        </div>
+        <a href="/guide/GUIA_VETERINARIA.md" target="_blank" class="doc-link"
+          >Ver documentación de este módulo ↗</a
+        >
+      </section>
+    </main>
+    <footer>
+      VetData · Demo educativa · Los datos se mantienen en memoria durante la
+      ejecución local.
+    </footer>
+    <script src="/static/veterinary.js"></script>
+  </body>
+</html>

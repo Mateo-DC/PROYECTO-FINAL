@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ParadigmasLab | Laboratorio de Python</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="eyebrow">LABORATORIO INTERACTIVO · PYTHON</div>
+      <h1>Paradigmas<span>Lab</span></h1>
+      <p>
+        Un mismo sistema, tres formas de pensar: funciones, relaciones y objetos
+        con datos.
+      </p>
+      <div class="hero-tags">
+        <span>FastAPI</span><span>kanren</span><span>NumPy</span
+        ><span>pandas</span>
+      </div>
+      <a class="primary demo-cta" href="/veterinaria"
+        >Abrir demo interactiva: gestión veterinaria ↗</a
+      >
+    </header>
+    <nav class="tabs" aria-label="Módulos">
+      <button class="tab active" data-panel="languages">
+        01 · Lenguajes & Funcional
+      </button>
+      <button class="tab" data-panel="logic">02 · Lógica</button>
+      <button class="tab" data-panel="data">03 · POO & Datos</button>
+    </nav>
+    <main>
+      <section id="languages" class="panel active">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MÓDULO 01</div>
+            <h2>Funciones que transforman</h2>
+          </div>
+          <span class="number">01 / 03</span>
+        </div>
+        <p class="lead">
+          Explora cómo una entrada atraviesa funciones pequeñas, produce nuevos
+          valores y permite analizar un texto sin modificarlo.
+        </p>
+        <div class="card functional-card">
+          <label for="sampleText">Texto de entrada</label>
+          <textarea id="sampleText" rows="3">
+La programación funcional transforma listas mediante funciones puras y valores inmutables.</textarea
+          >
+          <button id="runFunctional" class="primary">
+            Ejecutar pipeline funcional <span>→</span>
+          </button>
+          <div id="functionalResult" class="result empty">
+            Pulsa ejecutar para ver los resultados.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <h3>¿Cómo se traduce un programa?</h3>
+            <span class="hint">Simulación didáctica</span>
+          </div>
+          <label for="sourceCode">Código fuente de ejemplo</label>
+          <input
+            id="sourceCode"
+            value="resultado = (2 + 3)"
+            autocomplete="off"
+          />
+          <button id="runTranslation" class="secondary">Analizar fases</button>
+          <div id="translationResult" class="pipeline"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>Paradigmas de computación</h3></div>
+          <div class="paradigm-grid">
+            <article>
+              <b>POO</b>
+              <p>Modela entidades como objetos con estado y comportamiento.</p>
+            </article>
+            <article>
+              <b>Funcional</b>
+              <p>
+                Compone funciones, prioriza valores inmutables y
+                transformaciones.
+              </p>
+            </article>
+            <article>
+              <b>Lógica</b>
+              <p>
+                Describe hechos y reglas; pregunta qué soluciones satisfacen la
+                relación.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>Lenguajes: comparación breve</h3></div>
+          <div id="languageTable" class="table-wrap">Cargando comparación…</div>
+        </div>
+      </section>
+      <section id="logic" class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MÓDULO 02</div>
+            <h2>Preguntar en lugar de indicar</h2>
+          </div>
+          <span class="number">02 / 03</span>
+        </div>
+        <p class="lead">
+          El motor relacional busca valores que hacen verdaderos los hechos y
+          las reglas. Las consultas pueden tener varias respuestas.
+        </p>
+        <button id="runLogic" class="primary">
+          Consultar base de conocimiento <span>→</span>
+        </button>
+        <div id="logicResult" class="logic-board result empty">
+          Pulsa para ejecutar consultas de kanren.
+        </div>
+        <div class="card">
+          <h3>Conceptos en el motor</h3>
+          <div class="concept-list">
+            <p><strong>Hecho:</strong> inscrito(Ana, Python).</p>
+            <p>
+              <strong>Regla:</strong> una persona puede acceder a un curso si
+              cursó su prerrequisito.
+            </p>
+            <p>
+              <strong>Unificación:</strong> X = Ana; Y = Python, cuando los
+              términos coinciden.
+            </p>
+            <p>
+              <strong>Resolución:</strong> encadena metas con hechos y reglas.
+            </p>
+            <p>
+              <strong>Indeterminismo:</strong> una consulta puede devolver Ana y
+              Luis, no una sola respuesta.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="data" class="panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">MÓDULO 03</div>
+            <h2>Objetos convertidos en datos</h2>
+          </div>
+          <span class="number">03 / 03</span>
+        </div>
+        <p class="lead">
+          Una clase representa estudiantes; la herencia añade especialidad.
+          NumPy calcula sobre matrices y pandas organiza, agrupa y resume.
+        </p>
+        <button id="runData" class="primary">
+          Analizar aula con NumPy + pandas <span>→</span>
+        </button>
+        <div id="dataResult" class="result empty">
+          Pulsa para cargar el análisis.
+        </div>
+      </section>
+      <section class="documentation">
+        <div>
+          <div class="eyebrow">DOCUMENTACIÓN</div>
+          <h2>Aprende desde el código</h2>
+          <p>
+            La guía identifica los temas de la asignatura y enlaza cada
+            explicación con su implementación.
+          </p>
+        </div>
+        <a class="doc-link" href="/guide/GUIA_TEMAS.md" target="_blank"
+          >Abrir guía de temas <span>↗</span></a
+        >
+      </section>
+    </main>
+    <footer>ParadigmasLab · Proyecto educativo · Python + FastAPI</footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

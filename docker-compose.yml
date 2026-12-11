@@ -1,0 +1,17 @@
+services:
+  paradigmaslab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paradigmaslab
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/overview', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
